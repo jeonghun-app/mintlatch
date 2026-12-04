@@ -1,0 +1,23 @@
+{
+  "source": "Actual CLI stdout observed on the existing dev EC2 at the timestamps printed in stdout; transcribed from terminal tool output. The rate-limited later retries are excluded.",
+  "runs": [
+    {
+      "name": "match",
+      "command": "python3 mintlatch.py check --coin-id jupiter-exchange-solana --mint JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+      "exitCode": 0,
+      "stdout": "MATCH · jupiter-exchange-solana · ADDRESS_AND_DECIMALS_AGREE\nCoinGecko’s listed Solana address and decimals agree with the finalized initialized mint account.\n  [CG] resolve_asset: Resolved the exact coin ID and read its platform-specific mint.\n  [CG] compare_mints: Exact address match. Verify the on-chain account independently.\n  [SOL] read_finalized_mint: Finalized initialized SPL mint; captured program and decimals.\n  CG https://api.coingecko.com/api/v3/coins/jupiter-exchange-solana?localization=false&tickers=false&market_data=false&community_data=false&developer_data=false&sparkline=false @ 2026-12-04T09:02:25Z\n  SOL https://explorer.solana.com/address/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN @ 2026-12-04T09:02:26Z\nData provided by CoinGecko · https://www.coingecko.com/en/api\n"
+    },
+    {
+      "name": "mismatch",
+      "command": "python3 mintlatch.py check --coin-id jupiter-exchange-solana --mint 4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+      "exitCode": 1,
+      "stdout": "MISMATCH · jupiter-exchange-solana · DIFFERENT_MINT\nThe proposed address is not the Solana mint listed for jupiter-exchange-solana. A valid on-chain token alone is not an identity match.\n  [CG] resolve_asset: Resolved the exact coin ID and read its platform-specific mint.\n  [CG] compare_mints: Exact address differs; dispatching a reverse lookup for the proposed mint.\n  [REV] identify_alternative: The proposed mint is explicitly listed on the reverse record.\n  [SOL] read_finalized_mint: Finalized initialized SPL mint; captured program and decimals.\n  CG https://api.coingecko.com/api/v3/coins/jupiter-exchange-solana?localization=false&tickers=false&market_data=false&community_data=false&developer_data=false&sparkline=false @ 2026-12-04T09:02:35Z\n  REV https://api.coingecko.com/api/v3/coins/solana/contract/4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R?localization=false&tickers=false&market_data=false&community_data=false&developer_data=false&sparkline=false @ 2026-12-04T09:02:35Z\n  SOL https://explorer.solana.com/address/4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R @ 2026-12-04T09:02:36Z\nData provided by CoinGecko · https://www.coingecko.com/en/api\n"
+    },
+    {
+      "name": "audit",
+      "command": "python3 mintlatch.py audit --manifest examples/proposed.json --base examples/base.json",
+      "exitCode": 1,
+      "stdout": "MISMATCH · jupiter-exchange-solana · DIFFERENT_MINT\nThe proposed address is not the Solana mint listed for jupiter-exchange-solana. A valid on-chain token alone is not an identity match.\n  [CG] resolve_asset: Resolved the exact coin ID and read its platform-specific mint.\n  [CG] compare_mints: Exact address differs; dispatching a reverse lookup for the proposed mint.\n  [REV] identify_alternative: No verifiable alternative identity; the forward mismatch is still evidence.\n  [SOL] read_finalized_mint: Finalized initialized SPL mint; captured program and decimals.\n  CG https://api.coingecko.com/api/v3/coins/jupiter-exchange-solana?localization=false&tickers=false&market_data=false&community_data=false&developer_data=false&sparkline=false @ 2026-12-04T09:02:36Z\n  REV https://api.coingecko.com/api/v3/coins/solana/contract/4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R?localization=false&tickers=false&market_data=false&community_data=false&developer_data=false&sparkline=false @ 2026-12-04T09:02:36Z\n  SOL https://explorer.solana.com/address/4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R @ 2026-12-04T09:02:36Z\nData provided by CoinGecko · https://www.coingecko.com/en/api\nINCONCLUSIVE · bitcoin · ASSET_UNVERIFIED\nThe claimed asset could not be verified. No identity match is asserted.\n  [CG] resolve_asset: Could not verify an exact CoinGecko asset record.\n  CG https://api.coingecko.com/api/v3/coins/bitcoin?localization=false&tickers=false&market_data=false&community_data=false&developer_data=false&sparkline=false @ 2026-12-04T09:02:36Z\nData provided by CoinGecko · https://www.coingecko.com/en/api\n"
+    }
+  ]
+}

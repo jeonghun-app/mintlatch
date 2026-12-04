@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "description": "Normalized decision inputs, not entire API payloads. Full response digest at capture and deterministic digest of the included projection are separate. Hashes are not signatures. Data provided by CoinGecko.",
+  "responses": [
+    {
+      "endpoint": "https://api.coingecko.com/api/v3/coins/jupiter-exchange-solana?localization=false&tickers=false&market_data=false&community_data=false&developer_data=false&sparkline=false",
+      "body": null,
+      "at": "2026-12-04T09:05:58Z",
+      "status": 200,
+      "ok": true,
+      "rawSha256": "f19ac5dc88c9e1c137ef10c95f720409c1dceba62baa8c7b43d7387acf7432ee",
+      "projection": {
+        "id": "jupiter-exchange-solana",
+        "symbol": "jup",
+        "platforms": {
+          "solana": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN"
+        },
+        "detail_platforms": {
+          "solana": {
+            "contract_address": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+            "decimal_place": 6
+          }
+        }
+      },
+      "projectionSha256": "a08b2fc4c918084f70539f80eead9e403588f12d05e05ddcf0bee34d27e5d69b"
+    },
+    {
+      "endpoint": "https://api.mainnet-beta.solana.com",
+      "body": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "getAccountInfo",
+        "params": [
+          "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+          {
+            "commitment": "finalized",
+            "encoding": "jsonParsed"
+          }
+        ]
+      },
+      "at": "2026-12-04T09:05:58Z",
+      "status": 200,
+      "ok": true,
+      "rawSha256": "3738f743f792ca72da6995e82956aaddda11be3ea813821923f1b90a5d94ef52",
+      "projection": {
+        "result": {
+          "context": {
+            "slot": 477317167
+          },
+          "value": {
+            "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+            "executable": false,
+            "data": {
+              "parsed": {
+                "type": "mint",
+                "info": {
+                  "isInitialized": true,
+                  "decimals": 6,
+                  "mintAuthority": null,
+                  "freezeAuthority": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "projectionSha256": "e0249236008d8a24e3217db3b9a5d18a74d3e09781800afb52aa439ba7c5b24f"
+    },
+    {
+      "endpoint": "https://api.coingecko.com/api/v3/coins/solana/contract/4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R?localization=false&tickers=false&market_data=false&community_data=false&developer_data=false&sparkline=false",
+      "body": null,
+      "at": "2026-12-04T09:05:58Z",
+      "status": 200,
+      "ok": true,
+      "rawSha256": "681ef44d7f8e8cbbb488a0b55f05a9ef362005bf8c3fac1c51c45fbc9570b231",
+      "projection": {
+        "id": "raydium",
+        "symbol": "ray",
+        "platforms": {
+          "solana": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R"
+        },
+        "detail_platforms": {
+          "solana": {
+            "contract_address": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+            "decimal_place": 6
+          }
+        }
+      },
+      "projectionSha256": "d3f3a7c358f75d624d7974b7cbf00d8b75e180b79ccb3cf04276e2ee930835f9"
+    },
+    {
+      "endpoint": "https://api.mainnet-beta.solana.com",
+      "body": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "getAccountInfo",
+        "params": [
+          "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+          {
+            "commitment": "finalized",
+            "encoding": "jsonParsed"
+          }
+        ]
+      },
+      "at": "2026-12-04T09:05:59Z",
+      "status": 200,
+      "ok": true,
+      "rawSha256": "30e609cef57a8813d6c0a7bcc4ef25cc1547fb82b3c3f1e4c956b5948daf9109",
+      "projection": {
+        "result": {
+          "context": {
+            "slot": 477317169
+          },
+          "value": {
+            "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+            "executable": false,
+            "data": {
+              "parsed": {
+                "type": "mint",
+                "info": {
+                  "isInitialized": true,
+                  "decimals": 6,
+                  "mintAuthority": null,
+                  "freezeAuthority": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "projectionSha256": "f77f26e80c4f2628c57540bc94f18c85f47ebace85fcb9d39cbb5f309aeb58ad"
+    },
+    {
+      "endpoint": "https://api.coingecko.com/api/v3/coins/bitcoin?localization=false&tickers=false&market_data=false&community_data=false&developer_data=false&sparkline=false",
+      "body": null,
+      "at": "2026-12-04T09:05:59Z",
+      "status": 200,
+      "ok": true,
+      "rawSha256": "92aabdae733af234f0229fe19d7b8414ccbe7ffc4b3ef2babe9ff3bf8dda3efc",
+      "projection": {
+        "id": "bitcoin",
+        "symbol": "btc",
+        "platforms": {},
+        "detail_platforms": {}
+      },
+      "projectionSha256": "fce01b4d41deaf314a680c5cd061b2aa8850d67bcb60b1592068c5acc4826cff"
+    }
+  ]
+}

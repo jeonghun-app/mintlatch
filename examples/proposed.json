@@ -1,0 +1,25 @@
+{
+  "tokens": [
+    {
+      "chainId": 101,
+      "address": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+      "extensions": {
+        "coingeckoId": "jupiter-exchange-solana"
+      }
+    },
+    {
+      "chainId": 101,
+      "address": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+      "extensions": {
+        "coingeckoId": "jupiter-exchange-solana"
+      }
+    },
+    {
+      "chainId": 101,
+      "address": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+      "extensions": {
+        "coingeckoId": "bitcoin"
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "at": "2026-12-04T09:04:01.376632+00:00",
+  "runtime": "ggml-org/llama.cpp b12977, loopback CPU server",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+  "modelRevision": "9217f5db79a29953eb74d5343926648285ec7e67",
+  "caseId": "jupiter-exchange-solana-4k3Dyjz",
+  "claim": {
+    "coinId": "jupiter-exchange-solana",
+    "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R"
+  },
+  "coreVerdict": "MISMATCH",
+  "coreReasonCode": "DIFFERENT_MINT",
+  "verifiedEvidenceIds": [
+    "CG",
+    "REV",
+    "SOL"
+  ],
+  "ranking": {
+    "evidenceIds": [
+      "CG",
+      "REV",
+      "SOL"
+    ],
+    "modelUsed": true
+  }
+}

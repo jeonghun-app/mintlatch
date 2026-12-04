@@ -1,0 +1,305 @@
+{
+  "capturedAt": "2026-12-04T09:05:59Z",
+  "cases": [
+    {
+      "id": "jup-match",
+      "title": "Jupiter · exact match",
+      "claim": {
+        "coinId": "jupiter-exchange-solana",
+        "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN"
+      },
+      "trace": [
+        {
+          "tool": "resolve_asset",
+          "status": "ok",
+          "detail": "Resolved the exact coin ID and read its platform-specific mint.",
+          "sourceId": "CG"
+        },
+        {
+          "tool": "compare_mints",
+          "status": "ok",
+          "detail": "Exact address match. Verify the on-chain account independently.",
+          "sourceId": "CG"
+        },
+        {
+          "tool": "read_finalized_mint",
+          "status": "ok",
+          "detail": "Finalized initialized SPL mint; captured program and decimals.",
+          "sourceId": "SOL"
+        }
+      ],
+      "facts": [
+        {
+          "label": "CoinGecko ID",
+          "value": "jupiter-exchange-solana",
+          "sourceId": "CG"
+        },
+        {
+          "label": "Listed symbol",
+          "value": "JUP",
+          "sourceId": "CG"
+        },
+        {
+          "label": "Listed Solana mint",
+          "value": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+          "sourceId": "CG"
+        },
+        {
+          "label": "Listed decimals",
+          "value": 6,
+          "sourceId": "CG"
+        },
+        {
+          "label": "Finalized slot",
+          "value": 477317167,
+          "sourceId": "SOL"
+        },
+        {
+          "label": "On-chain decimals",
+          "value": 6,
+          "sourceId": "SOL"
+        },
+        {
+          "label": "Token program",
+          "value": "SPL Token",
+          "sourceId": "SOL"
+        },
+        {
+          "label": "Mint authority",
+          "value": "None",
+          "sourceId": "SOL"
+        },
+        {
+          "label": "Freeze authority",
+          "value": "None",
+          "sourceId": "SOL"
+        }
+      ],
+      "sources": [
+        {
+          "id": "CG",
+          "label": "CoinGecko · claimed asset record",
+          "url": "https://api.coingecko.com/api/v3/coins/jupiter-exchange-solana?localization=false&tickers=false&market_data=false&community_data=false&developer_data=false&sparkline=false",
+          "at": "2026-12-04T09:05:58Z",
+          "httpStatus": 200,
+          "responseSha256": "f19ac5dc88c9e1c137ef10c95f720409c1dceba62baa8c7b43d7387acf7432ee",
+          "endpoint": "https://api.coingecko.com/api/v3/coins/jupiter-exchange-solana?localization=false&tickers=false&market_data=false&community_data=false&developer_data=false&sparkline=false"
+        },
+        {
+          "id": "SOL",
+          "label": "Solana · finalized account read",
+          "url": "https://explorer.solana.com/address/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+          "at": "2026-12-04T09:05:58Z",
+          "httpStatus": 200,
+          "responseSha256": "3738f743f792ca72da6995e82956aaddda11be3ea813821923f1b90a5d94ef52",
+          "endpoint": "https://api.mainnet-beta.solana.com",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "getAccountInfo",
+            "params": [
+              "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+              {
+                "encoding": "jsonParsed",
+                "commitment": "finalized"
+              }
+            ]
+          }
+        }
+      ],
+      "verdict": "MATCH",
+      "reasonCode": "ADDRESS_AND_DECIMALS_AGREE",
+      "summary": "CoinGecko’s listed Solana address and decimals agree with the finalized initialized mint account.",
+      "actions": [
+        "Identity checks passed. Assess other listing requirements separately."
+      ],
+      "inputKind": "reference example"
+    },
+    {
+      "id": "swapped-mint",
+      "title": "Jupiter claim · Raydium address",
+      "claim": {
+        "coinId": "jupiter-exchange-solana",
+        "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R"
+      },
+      "trace": [
+        {
+          "tool": "resolve_asset",
+          "status": "ok",
+          "detail": "Resolved the exact coin ID and read its platform-specific mint.",
+          "sourceId": "CG"
+        },
+        {
+          "tool": "compare_mints",
+          "status": "conflict",
+          "detail": "Exact address differs; dispatching a reverse lookup for the proposed mint.",
+          "sourceId": "CG"
+        },
+        {
+          "tool": "identify_alternative",
+          "status": "ok",
+          "detail": "The proposed mint is explicitly listed on the reverse record.",
+          "sourceId": "REV"
+        },
+        {
+          "tool": "read_finalized_mint",
+          "status": "ok",
+          "detail": "Finalized initialized SPL mint; captured program and decimals.",
+          "sourceId": "SOL"
+        }
+      ],
+      "facts": [
+        {
+          "label": "CoinGecko ID",
+          "value": "jupiter-exchange-solana",
+          "sourceId": "CG"
+        },
+        {
+          "label": "Listed symbol",
+          "value": "JUP",
+          "sourceId": "CG"
+        },
+        {
+          "label": "Listed Solana mint",
+          "value": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+          "sourceId": "CG"
+        },
+        {
+          "label": "Listed decimals",
+          "value": 6,
+          "sourceId": "CG"
+        },
+        {
+          "label": "Proposed mint resolves to",
+          "value": "raydium",
+          "sourceId": "REV"
+        },
+        {
+          "label": "Finalized slot",
+          "value": 477317169,
+          "sourceId": "SOL"
+        },
+        {
+          "label": "On-chain decimals",
+          "value": 6,
+          "sourceId": "SOL"
+        },
+        {
+          "label": "Token program",
+          "value": "SPL Token",
+          "sourceId": "SOL"
+        },
+        {
+          "label": "Mint authority",
+          "value": "None",
+          "sourceId": "SOL"
+        },
+        {
+          "label": "Freeze authority",
+          "value": "None",
+          "sourceId": "SOL"
+        }
+      ],
+      "sources": [
+        {
+          "id": "CG",
+          "label": "CoinGecko · claimed asset record",
+          "url": "https://api.coingecko.com/api/v3/coins/jupiter-exchange-solana?localization=false&tickers=false&market_data=false&community_data=false&developer_data=false&sparkline=false",
+          "at": "2026-12-04T09:05:58Z",
+          "httpStatus": 200,
+          "responseSha256": "f19ac5dc88c9e1c137ef10c95f720409c1dceba62baa8c7b43d7387acf7432ee",
+          "endpoint": "https://api.coingecko.com/api/v3/coins/jupiter-exchange-solana?localization=false&tickers=false&market_data=false&community_data=false&developer_data=false&sparkline=false"
+        },
+        {
+          "id": "REV",
+          "label": "CoinGecko · reverse contract lookup",
+          "url": "https://api.coingecko.com/api/v3/coins/solana/contract/4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R?localization=false&tickers=false&market_data=false&community_data=false&developer_data=false&sparkline=false",
+          "at": "2026-12-04T09:05:58Z",
+          "httpStatus": 200,
+          "responseSha256": "681ef44d7f8e8cbbb488a0b55f05a9ef362005bf8c3fac1c51c45fbc9570b231",
+          "endpoint": "https://api.coingecko.com/api/v3/coins/solana/contract/4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R?localization=false&tickers=false&market_data=false&community_data=false&developer_data=false&sparkline=false"
+        },
+        {
+          "id": "SOL",
+          "label": "Solana · finalized account read",
+          "url": "https://explorer.solana.com/address/4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+          "at": "2026-12-04T09:05:59Z",
+          "httpStatus": 200,
+          "responseSha256": "30e609cef57a8813d6c0a7bcc4ef25cc1547fb82b3c3f1e4c956b5948daf9109",
+          "endpoint": "https://api.mainnet-beta.solana.com",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "getAccountInfo",
+            "params": [
+              "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+              {
+                "encoding": "jsonParsed",
+                "commitment": "finalized"
+              }
+            ]
+          }
+        }
+      ],
+      "verdict": "MISMATCH",
+      "reasonCode": "DIFFERENT_MINT",
+      "summary": "The proposed address is not the Solana mint listed for jupiter-exchange-solana. A valid on-chain token alone is not an identity match.",
+      "actions": [
+        "Hold the proposed mapping.",
+        "Compare the claimed and reverse-resolved IDs before replacing either field."
+      ],
+      "inputKind": "intentionally constructed test input"
+    },
+    {
+      "id": "native-btc",
+      "title": "Bitcoin · no listed Solana mint",
+      "claim": {
+        "coinId": "bitcoin",
+        "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R"
+      },
+      "trace": [
+        {
+          "tool": "resolve_asset",
+          "status": "absent",
+          "detail": "CoinGecko lists no usable mint under the Solana platform.",
+          "sourceId": "CG"
+        }
+      ],
+      "facts": [
+        {
+          "label": "CoinGecko ID",
+          "value": "bitcoin",
+          "sourceId": "CG"
+        },
+        {
+          "label": "Listed symbol",
+          "value": "BTC",
+          "sourceId": "CG"
+        },
+        {
+          "label": "Solana mapping",
+          "value": "Not listed",
+          "sourceId": "CG"
+        }
+      ],
+      "sources": [
+        {
+          "id": "CG",
+          "label": "CoinGecko · claimed asset record",
+          "url": "https://api.coingecko.com/api/v3/coins/bitcoin?localization=false&tickers=false&market_data=false&community_data=false&developer_data=false&sparkline=false",
+          "at": "2026-12-04T09:05:59Z",
+          "httpStatus": 200,
+          "responseSha256": "92aabdae733af234f0229fe19d7b8414ccbe7ffc4b3ef2babe9ff3bf8dda3efc",
+          "endpoint": "https://api.coingecko.com/api/v3/coins/bitcoin?localization=false&tickers=false&market_data=false&community_data=false&developer_data=false&sparkline=false"
+        }
+      ],
+      "verdict": "INCONCLUSIVE",
+      "reasonCode": "NO_SOLANA_MAPPING",
+      "summary": "The reference does not establish a Solana mint for this asset; a wrapped or bridged asset may have its own listing.",
+      "actions": [
+        "Leave the mapping pending. Check the exact wrapped asset ID."
+      ],
+      "inputKind": "intentionally constructed test input"
+    }
+  ]
+}
