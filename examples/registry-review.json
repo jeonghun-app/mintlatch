@@ -1,0 +1,412 @@
+{
+  "registry": {
+    "url": "https://raw.githubusercontent.com/solana-labs/token-list/70844e3f4fa1c0e359ebefcd73fb6cc142b33476/src/tokens/solana.tokenlist.json",
+    "sha256": "93205218598ff7ff729555c96d4ed7e050641e686c3987817a1cf80b7c495454"
+  },
+  "cases": [
+    {
+      "id": "usd-coin-EPjFWdd",
+      "title": "usd-coin",
+      "claim": {
+        "coinId": "usd-coin",
+        "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      },
+      "trace": [
+        {
+          "tool": "resolve_asset",
+          "status": "ok",
+          "detail": "Resolved the exact coin ID and read its platform-specific mint.",
+          "sourceId": "CG"
+        },
+        {
+          "tool": "compare_mints",
+          "status": "ok",
+          "detail": "Exact address match. Verify the on-chain account independently.",
+          "sourceId": "CG"
+        },
+        {
+          "tool": "read_finalized_mint",
+          "status": "ok",
+          "detail": "Finalized initialized SPL mint; captured program and decimals.",
+          "sourceId": "SOL"
+        }
+      ],
+      "facts": [
+        {
+          "label": "CoinGecko ID",
+          "value": "usd-coin",
+          "sourceId": "CG"
+        },
+        {
+          "label": "Listed symbol",
+          "value": "USDC",
+          "sourceId": "CG"
+        },
+        {
+          "label": "Listed Solana mint",
+          "value": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "sourceId": "CG"
+        },
+        {
+          "label": "Listed decimals",
+          "value": 6,
+          "sourceId": "CG"
+        },
+        {
+          "label": "Finalized slot",
+          "value": 481210403,
+          "sourceId": "SOL"
+        },
+        {
+          "label": "On-chain decimals",
+          "value": 6,
+          "sourceId": "SOL"
+        },
+        {
+          "label": "Token program",
+          "value": "SPL Token",
+          "sourceId": "SOL"
+        },
+        {
+          "label": "Mint authority",
+          "value": "BJE5MMbqXjVwjAF7oxwPYXnTXDyspzZyt4vwenNw5ruG",
+          "sourceId": "SOL"
+        },
+        {
+          "label": "Freeze authority",
+          "value": "7dGbd2QZcCKcTndnHcTL8q7SMVXAkp688NTQYwrRCrar",
+          "sourceId": "SOL"
+        }
+      ],
+      "sources": [
+        {
+          "id": "CG",
+          "label": "CoinGecko · claimed asset record",
+          "url": "https://api.coingecko.com/api/v3/coins/usd-coin?localization=false&tickers=false&market_data=false&community_data=false&developer_data=false&sparkline=false",
+          "at": "2026-12-14T00:33:34Z",
+          "httpStatus": 200,
+          "responseSha256": "360c95b4a910bf5338c3e755b54c9f229fbdaa4e657ad1b578c7874c1455f108",
+          "endpoint": "https://api.coingecko.com/api/v3/coins/usd-coin?localization=false&tickers=false&market_data=false&community_data=false&developer_data=false&sparkline=false"
+        },
+        {
+          "id": "SOL",
+          "label": "Solana · finalized account read",
+          "url": "https://explorer.solana.com/address/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "at": "2026-12-14T00:33:35Z",
+          "httpStatus": 200,
+          "responseSha256": "2fdef8c96500bbe74e4485a916d62a572d7c674ad8ef3406cd0f1a0fa7dcd7e4",
+          "endpoint": "https://api.mainnet-beta.solana.com",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "getAccountInfo",
+            "params": [
+              "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+              {
+                "encoding": "jsonParsed",
+                "commitment": "finalized"
+              }
+            ]
+          }
+        }
+      ],
+      "verdict": "MATCH",
+      "reasonCode": "ADDRESS_AND_DECIMALS_AGREE",
+      "summary": "CoinGecko’s listed Solana address and decimals agree with the finalized initialized mint account.",
+      "actions": [
+        "Identity checks passed. Assess other listing requirements separately."
+      ]
+    },
+    {
+      "id": "raydium-4k3Dyjz",
+      "title": "raydium",
+      "claim": {
+        "coinId": "raydium",
+        "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R"
+      },
+      "trace": [
+        {
+          "tool": "resolve_asset",
+          "status": "ok",
+          "detail": "Resolved the exact coin ID and read its platform-specific mint.",
+          "sourceId": "CG"
+        },
+        {
+          "tool": "compare_mints",
+          "status": "ok",
+          "detail": "Exact address match. Verify the on-chain account independently.",
+          "sourceId": "CG"
+        },
+        {
+          "tool": "read_finalized_mint",
+          "status": "ok",
+          "detail": "Finalized initialized SPL mint; captured program and decimals.",
+          "sourceId": "SOL"
+        }
+      ],
+      "facts": [
+        {
+          "label": "CoinGecko ID",
+          "value": "raydium",
+          "sourceId": "CG"
+        },
+        {
+          "label": "Listed symbol",
+          "value": "RAY",
+          "sourceId": "CG"
+        },
+        {
+          "label": "Listed Solana mint",
+          "value": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+          "sourceId": "CG"
+        },
+        {
+          "label": "Listed decimals",
+          "value": 6,
+          "sourceId": "CG"
+        },
+        {
+          "label": "Finalized slot",
+          "value": 481210417,
+          "sourceId": "SOL"
+        },
+        {
+          "label": "On-chain decimals",
+          "value": 6,
+          "sourceId": "SOL"
+        },
+        {
+          "label": "Token program",
+          "value": "SPL Token",
+          "sourceId": "SOL"
+        },
+        {
+          "label": "Mint authority",
+          "value": "None",
+          "sourceId": "SOL"
+        },
+        {
+          "label": "Freeze authority",
+          "value": "None",
+          "sourceId": "SOL"
+        }
+      ],
+      "sources": [
+        {
+          "id": "CG",
+          "label": "CoinGecko · claimed asset record",
+          "url": "https://api.coingecko.com/api/v3/coins/raydium?localization=false&tickers=false&market_data=false&community_data=false&developer_data=false&sparkline=false",
+          "at": "2026-12-14T00:33:37Z",
+          "httpStatus": 200,
+          "responseSha256": "07094be86d26c7366c8d2642a265c1d0fc4f12d3bf36a7ebef2dcceba6c85130",
+          "endpoint": "https://api.coingecko.com/api/v3/coins/raydium?localization=false&tickers=false&market_data=false&community_data=false&developer_data=false&sparkline=false"
+        },
+        {
+          "id": "SOL",
+          "label": "Solana · finalized account read",
+          "url": "https://explorer.solana.com/address/4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+          "at": "2026-12-14T00:33:38Z",
+          "httpStatus": 200,
+          "responseSha256": "ad6ab9b2751f872b8fde4d1eb9bbf31f790cd30bcf29792884ec986633187d53",
+          "endpoint": "https://api.mainnet-beta.solana.com",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "getAccountInfo",
+            "params": [
+              "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+              {
+                "encoding": "jsonParsed",
+                "commitment": "finalized"
+              }
+            ]
+          }
+        }
+      ],
+      "verdict": "MATCH",
+      "reasonCode": "ADDRESS_AND_DECIMALS_AGREE",
+      "summary": "CoinGecko’s listed Solana address and decimals agree with the finalized initialized mint account.",
+      "actions": [
+        "Identity checks passed. Assess other listing requirements separately."
+      ]
+    },
+    {
+      "id": "orca-orcaEKT",
+      "title": "orca",
+      "claim": {
+        "coinId": "orca",
+        "mint": "orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE"
+      },
+      "trace": [
+        {
+          "tool": "resolve_asset",
+          "status": "unavailable",
+          "detail": "Could not verify an exact CoinGecko asset record.",
+          "sourceId": "CG"
+        }
+      ],
+      "facts": [],
+      "sources": [
+        {
+          "id": "CG",
+          "label": "CoinGecko · claimed asset record",
+          "url": "https://api.coingecko.com/api/v3/coins/orca?localization=false&tickers=false&market_data=false&community_data=false&developer_data=false&sparkline=false",
+          "at": "2026-12-14T00:33:40Z",
+          "httpStatus": 429,
+          "responseSha256": null,
+          "endpoint": "https://api.coingecko.com/api/v3/coins/orca?localization=false&tickers=false&market_data=false&community_data=false&developer_data=false&sparkline=false"
+        }
+      ],
+      "verdict": "INCONCLUSIVE",
+      "reasonCode": "ASSET_UNVERIFIED",
+      "summary": "The claimed asset could not be verified. No identity match is asserted.",
+      "actions": [
+        "Check the CoinGecko ID and retry later."
+      ]
+    }
+  ],
+  "evidence": {
+    "schema": 1,
+    "description": "Normalized decision inputs, not entire API payloads. Full response digest at capture and deterministic digest of the included projection are separate. Hashes are not signatures. Data provided by CoinGecko.",
+    "responses": [
+      {
+        "endpoint": "https://api.coingecko.com/api/v3/coins/usd-coin?localization=false&tickers=false&market_data=false&community_data=false&developer_data=false&sparkline=false",
+        "body": null,
+        "at": "2026-12-14T00:33:34Z",
+        "status": 200,
+        "ok": true,
+        "rawSha256": "360c95b4a910bf5338c3e755b54c9f229fbdaa4e657ad1b578c7874c1455f108",
+        "projection": {
+          "id": "usd-coin",
+          "symbol": "usdc",
+          "platforms": {
+            "solana": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+          },
+          "detail_platforms": {
+            "solana": {
+              "contract_address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+              "decimal_place": 6
+            }
+          }
+        },
+        "projectionSha256": "b77847bc973dccdbdf32b472aaba56b609220357fbd868e27750b06fd9863a4a"
+      },
+      {
+        "endpoint": "https://api.mainnet-beta.solana.com",
+        "body": {
+          "id": 1,
+          "jsonrpc": "2.0",
+          "method": "getAccountInfo",
+          "params": [
+            "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            {
+              "commitment": "finalized",
+              "encoding": "jsonParsed"
+            }
+          ]
+        },
+        "at": "2026-12-14T00:33:35Z",
+        "status": 200,
+        "ok": true,
+        "rawSha256": "2fdef8c96500bbe74e4485a916d62a572d7c674ad8ef3406cd0f1a0fa7dcd7e4",
+        "projection": {
+          "result": {
+            "context": {
+              "slot": 481210403
+            },
+            "value": {
+              "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+              "executable": false,
+              "data": {
+                "parsed": {
+                  "type": "mint",
+                  "info": {
+                    "isInitialized": true,
+                    "decimals": 6,
+                    "mintAuthority": "BJE5MMbqXjVwjAF7oxwPYXnTXDyspzZyt4vwenNw5ruG",
+                    "freezeAuthority": "7dGbd2QZcCKcTndnHcTL8q7SMVXAkp688NTQYwrRCrar"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "projectionSha256": "06f1c5e9e9e7cb766cbdccd7f30b55c736d8ea2d4651dbf3649ec80492de478e"
+      },
+      {
+        "endpoint": "https://api.coingecko.com/api/v3/coins/raydium?localization=false&tickers=false&market_data=false&community_data=false&developer_data=false&sparkline=false",
+        "body": null,
+        "at": "2026-12-14T00:33:37Z",
+        "status": 200,
+        "ok": true,
+        "rawSha256": "07094be86d26c7366c8d2642a265c1d0fc4f12d3bf36a7ebef2dcceba6c85130",
+        "projection": {
+          "id": "raydium",
+          "symbol": "ray",
+          "platforms": {
+            "solana": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R"
+          },
+          "detail_platforms": {
+            "solana": {
+              "contract_address": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+              "decimal_place": 6
+            }
+          }
+        },
+        "projectionSha256": "d3f3a7c358f75d624d7974b7cbf00d8b75e180b79ccb3cf04276e2ee930835f9"
+      },
+      {
+        "endpoint": "https://api.mainnet-beta.solana.com",
+        "body": {
+          "id": 1,
+          "jsonrpc": "2.0",
+          "method": "getAccountInfo",
+          "params": [
+            "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+            {
+              "commitment": "finalized",
+              "encoding": "jsonParsed"
+            }
+          ]
+        },
+        "at": "2026-12-14T00:33:38Z",
+        "status": 200,
+        "ok": true,
+        "rawSha256": "ad6ab9b2751f872b8fde4d1eb9bbf31f790cd30bcf29792884ec986633187d53",
+        "projection": {
+          "result": {
+            "context": {
+              "slot": 481210417
+            },
+            "value": {
+              "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+              "executable": false,
+              "data": {
+                "parsed": {
+                  "type": "mint",
+                  "info": {
+                    "isInitialized": true,
+                    "decimals": 6,
+                    "mintAuthority": null,
+                    "freezeAuthority": null
+                  }
+                }
+              }
+            }
+          }
+        },
+        "projectionSha256": "cd0c877c5a96a5cfeaefd0899a287285e8e883db42b6c26b9919b5f11ce67c1e"
+      },
+      {
+        "endpoint": "https://api.coingecko.com/api/v3/coins/orca?localization=false&tickers=false&market_data=false&community_data=false&developer_data=false&sparkline=false",
+        "body": null,
+        "at": "2026-12-14T00:33:40Z",
+        "status": 429,
+        "ok": false,
+        "rawSha256": null,
+        "projection": {},
+        "projectionSha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      }
+    ]
+  }
+}

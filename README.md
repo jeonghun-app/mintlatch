@@ -57,6 +57,20 @@ Four frames from the CLI walkthrough, rendered from real command output:
 ![Reverse-lookup evidence](media/03-reverse-evidence.png)
 ![Manifest audit view](media/04-audit.png)
 
+## A review of three upstream registry rows
+
+The [archived Solana token list](https://github.com/solana-labs/token-list/blob/70844e3f4fa1c0e359ebefcd73fb6cc142b33476/src/tokens/solana.tokenlist.json) is a real manifest, not a live pull request. We selected three chain-101 rows by symbol and exact CoinGecko ID before calling the providers. We checked those historical input mappings against CoinGecko and finalized Solana responses on December 14, 2026 (UTC):
+
+| Registry row | Result at capture | Reason |
+| --- | --- | --- |
+| USDC / `usd-coin` | MATCH | The listed mint and decimals agreed with the finalized account. |
+| RAY / `raydium` | MATCH | The listed mint and decimals agreed with the finalized account. |
+| ORCA / `orca` | INCONCLUSIVE | CoinGecko returned HTTP 429. No Solana call was made for this row and no identity conclusion was drawn. |
+
+From the repository root, run `python3 tools/registry_sample.py` to replay the recorded responses without a network connection. Add `--verify-source` to download the pinned registry, check its SHA-256, and verify that the three input pairs match the upstream rows. This optional check does not query live CoinGecko or Solana. To make a fresh identity check, use the normal `check` command with the pair in [the capture](examples/registry-review.json). Source: [Solana token list, Apache-2.0](https://github.com/solana-labs/token-list/tree/70844e3f4fa1c0e359ebefcd73fb6cc142b33476). [Data provided by CoinGecko](https://www.coingecko.com/en/api).
+
+These three rows are a small worked example, not a survey of registry accuracy, an audit of a maintainer, or evidence of current token safety. The saved service responses are minimized to the fields used in the decision. Hashes are integrity checks, not provider signatures.
+
 ## Data sources and decision scope
 
 ### How CoinGecko API is used
